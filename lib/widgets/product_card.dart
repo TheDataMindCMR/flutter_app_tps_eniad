@@ -1,66 +1,53 @@
 
 import 'package:flutter/material.dart';
 import 'package:smartshop/pages/product_page.dart';
-//================= Product Card =================//
 class ProductCard extends StatelessWidget{
   final String imagePath;
   final String name;
-  final double price;
+  final String price;
   final String description;
+  final VoidCallback onDetails;
   //Constructeur qui reçoit les valeurs quand on crée une carte
   const ProductCard({
-    
+    super.key,
     required this.imagePath,
     required this.name,
     required this.price,
     required this.description,
-
-    super.key,
+    required this.onDetails,
   });
+
   @override
   Widget build (BuildContext context){
-    return Card(
+    return GestureDetector(
+      onTap:(){
+        Navigator.push(context, MaterialPageRoute(builder: (context)=>ProductPage(imagePath: imagePath, name: name, price: price, description: description)));
+      },
+      child:Card(
+      elevation: 4,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15),
       ),
-      elevation: 4,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Expanded(child:   Image.asset(imagePath)),
-          const SizedBox(height: 8),
-          Text(name,style: TextStyle(fontWeight: FontWeight.bold),),
-          Text(
-            '$price DH',
-            style: TextStyle(color: Colors.teal),
-          ),
-          const SizedBox(height: 6),
-          ElevatedButton.icon(onPressed: (){
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ProductPage(
-                  imagePath: imagePath,
-                  name: name,
-                  price: price,
-                  description: description,
-                ),
-              ),
-            );
-          },
-          icon: const Icon(Icons.info_outline,color: Colors.white,),
-          label: const Text('Détails',style: TextStyle(color: Colors.white),),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.teal,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
+      
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          children: [
+            Expanded(
+              child:Image.asset(imagePath,fit:BoxFit.contain),
             ),
-          
-          )
-          )
-        ],
+            SizedBox(height: 10),
+            Text(name,style:TextStyle(fontWeight: FontWeight.bold)),
+            Text(price, style: TextStyle(color: Colors.teal)),
+            SizedBox(height: 10),
+
+            ElevatedButton.icon(style: ElevatedButton.styleFrom(backgroundColor: Colors.teal), onPressed: onDetails,icon: Icon(Icons.error_outline), label: Text("Détails"),)
+          ],
+        ),
       ),
+    ),
     );
+    
  }
 }
 

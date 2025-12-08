@@ -1,97 +1,78 @@
 import 'package:flutter/material.dart';
-//================= Product Page =================//
+import 'package:smartshop/pages/cart.dart';
 
-class ProductPage extends StatelessWidget{
+class ProductPage extends StatefulWidget{
   final String imagePath;
   final String name;
-  final double price;
+  final String price;
   final String description;
-  
-  
-  
+
   const ProductPage({
+    super.key,
     required this.imagePath,
     required this.name,
     required this.price,
     required this.description,
-    super.key,
   });
+  @override
+  State<ProductPage>createState()=>_ProductPageState();
+}
+class _ProductPageState extends State<ProductPage>{
+  bool added=false;
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      appBar: AppBar(
-        title: Text(name),
-        backgroundColor: Colors.teal,
-      ),
-      body: 
-      Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
+      appBar: AppBar(title: Text("Détails du Produit"),backgroundColor:Colors.teal ,),
+
+      body: Padding(
+        padding: EdgeInsets.all(16),
+        child:Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child:Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(child: Image.asset(imagePath, height: 250,)),
-                  const SizedBox(height:20),
-                  Text(
-                    name,
-                    style: TextStyle(
-                      fontSize:22,
-                      fontWeight:FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                  const SizedBox(height: 10,),
-                  Text(
-                    description,
-                    style: TextStyle(
-                      fontSize:16,
-                      color: Colors.black,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                  const SizedBox(height: 15,),
-                  Row(
-                    children: const[
-                      Icon(Icons.star, color: Colors.amber,),
-                      Icon(Icons.star, color: Colors.amber,),
-                      Icon(Icons.star, color: Colors.amber,),
-                      Icon(Icons.star_half, color: Colors.amber,),
-                      Icon(Icons.star_border, color: Colors.black45,),
-                    ],
-                  ),
-                  const SizedBox(height: 15,),
-                  Text(
-                    'Prix:$price DH',
-                    style:const TextStyle(
-                      fontSize:16,
-                      color: Colors.teal,
-                      fontWeight: FontWeight.bold,
-                      
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                ],
-              ),
+            Center(child:Image.asset(widget.imagePath,height: 220),),
+            SizedBox(height: 20),
+            Text(widget.name,style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),),
+            SizedBox(height: 10),
+            Text(widget.description),
+            SizedBox(height:10 ,),
+            Row(
+              children: [
+                Icon(Icons.star,color: Colors.amber,),
+                Icon(Icons.star,color: Colors.amber,),
+                Icon(Icons.star,color: Colors.amber,),
+                Icon(Icons.star_half,color: Colors.amber,),
+                Icon(Icons.star_border,color:Colors.black45)
+              ],
             ),
-            
-            ElevatedButton.icon(
-              onPressed:(){
-                
-              },
-              icon:const Icon(Icons.add_shopping_cart),
-              label: const Text('Ajouter au panier'),
-              style:ElevatedButton.styleFrom(
+            SizedBox(height: 10),
+            Text("Prix:${widget.price}",style: TextStyle(color: Colors.teal,fontSize: 18,fontWeight: FontWeight.bold)),
+            Spacer(),
+            Center(
+              child:ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.teal,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(18),
                 ),
-              )
-            )
+              ),
+              onPressed: () {
+                setState(() {
+                  added=!added;
+                });
+                Cart.add();
+                
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Ajouté au panier")),
+                );
+              },
+              icon: Icon(Icons.add_shopping_cart),
+              label: Text(added?"Ajouté":"Ajouter au Panier"),
+            ),
+            ),
+            
           ],
         ),
-        )
+      ),
     );
   }
 }

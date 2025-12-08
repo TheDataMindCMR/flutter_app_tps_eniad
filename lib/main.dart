@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'pages/home_page.dart';
+import 'package:smartshop/pages/home_page.dart';
+import 'package:smartshop/pages/mainscreen.dart';
 
 void main() {
   runApp(const SmartShop());
 }
 
-//================= Main App =================//
 class SmartShop extends StatelessWidget {
   const SmartShop({super.key});
   @override
@@ -16,7 +16,7 @@ class SmartShop extends StatelessWidget {
         primarySwatch: Colors.teal,
         fontFamily: 'Poppins',
       ),
-      home: HomePage(),
+      home: const MainScreen(),
     );
   }
 
