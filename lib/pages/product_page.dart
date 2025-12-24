@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import 'package:smartshop/pages/cart.dart';
 
 class ProductPage extends StatefulWidget{
@@ -75,4 +75,4 @@ class _ProductPageState extends State<ProductPage>{
       ),
     );
   }
-}
+}*/

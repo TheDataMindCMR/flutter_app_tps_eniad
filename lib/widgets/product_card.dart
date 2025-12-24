@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import 'package:smartshop/pages/product_page.dart';
 class ProductCard extends StatelessWidget{
   final String imagePath;
@@ -49,6 +49,6 @@ class ProductCard extends StatelessWidget{
     );
     
  }
-}
+}*/
 
 

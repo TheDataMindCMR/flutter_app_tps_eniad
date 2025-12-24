@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:smartshop/pages/home_page.dart';
 import 'package:smartshop/pages/mainscreen.dart';
 
 void main() {

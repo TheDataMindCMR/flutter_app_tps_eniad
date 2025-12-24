@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Smartphone Pro",
+        "price": "2999.0 DH",
+        "imagePath": "assets/images/phone.png",
+        "desc": "128 Go, 8 Go RAM"
+    },
+    {
+        "name": "Ordinateur Portable",
+        "price": "8999.0 DH",
+        "imagePath": "assets/images/laptop.png",
+        "desc": "Intel i7, 16 Go RAM"
+    },
+    {
+        "name": "Smartwatch",
+        "price": "999.0 DH",
+        "imagePath": "assets/images/watch.png",
+        "desc": "Autonomie 24h, Étanche"
+    },
+    {
+        "name":"casque",
+        "price":"299.0 DH",
+        "imagePath":"assets/images/casque.png",
+        "desc":"Autonomie 12h"
+    },
+    {
+        "name":"Chaussure Nike",
+        "price":"300.0 DH",
+        "imagePath":"assets/images/nike.png",
+        "desc":"1ère Qualité"
+    },
+    {
+        "name":"Apple Watch",
+        "price":"1199.9 DH",
+        "imagePath":"assets/images/montre.png",
+        "desc":"Autonomie 18h, écran tactile,GPS intégré"
+    }
+]

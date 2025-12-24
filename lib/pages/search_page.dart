@@ -4,12 +4,12 @@ import 'package:smartshop/pages/history_page.dart';
 
 
 // Classe modèle pour simuler tes produits
-class Product {
+class Products {
   final String name;
   final String price;
   final String imagePath;
 
-  Product({required this.name, required this.price, required this.imagePath});
+  Products({required this.name, required this.price, required this.imagePath});
 }
 
 class SearchPage extends StatefulWidget {
@@ -22,13 +22,13 @@ class SearchPage extends StatefulWidget {
 class _SearchPageState extends State<SearchPage> {
  
   
-  List<Product> allProducts = [
-    Product(name: 'Smartphone Pro', price: '2999.0 DH', imagePath: 'assets/images/phone.png'),
-    Product(name: 'Ordinateur Portable', price: '8999 DH', imagePath: 'assets/images/laptop.png'),
-    Product(name: 'Smartwatch', price: '999 DH', imagePath: 'assets/images/watch.png'),
+  List<Products> allProducts = [
+    Products(name: 'Smartphone Pro', price: '2999.0 DH', imagePath: 'assets/images/phone.png'),
+    Products(name: 'Ordinateur Portable', price: '8999 DH', imagePath: 'assets/images/laptop.png'),
+    Products(name: 'Smartwatch', price: '999 DH', imagePath: 'assets/images/watch.png'),
   ];
 
-  List<Product> filteredList = [];
+  List<Products> filteredList = [];
 
   @override
   void initState() {
@@ -77,6 +77,7 @@ class _SearchPageState extends State<SearchPage> {
                     name: product.name,
                     price: product.price,
                     imagePath: product.imagePath,
+                    isFavorite: false,
                   ),
                 );
               },

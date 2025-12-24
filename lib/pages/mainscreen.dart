@@ -23,7 +23,9 @@ class _MainScreenState extends State<MainScreen>{
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      appBar:AppBar(title: Text("SmartShop",style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),)),
+      appBar:AppBar(
+        title: Text("SmartShop",style: TextStyle(fontSize: 22,fontWeight: FontWeight.bold),)
+        ,backgroundColor: Colors.teal,),
       drawer:AppDrawer(),
       body:pages[index],
 

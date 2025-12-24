@@ -5,19 +5,23 @@ class ProductTitle extends StatelessWidget {
   final String name;
   final String price;
   final String imagePath;
-  final VoidCallback? onTap; // callback ajouté
+  final bool isFavorite ;
+  final VoidCallback? onTap; 
+  final VoidCallback? onFavoriteTap;
 
   const ProductTitle({
     required this.name,
     required this.price,
     required this.imagePath,
+    required this.isFavorite,
     this.onTap,
+    this.onFavoriteTap,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell( // <- ajoute InkWell pour détecter le clic
+    return InkWell( 
       onTap: onTap, 
       child: Card(
         elevation: 2,
@@ -61,7 +65,11 @@ class ProductTitle extends StatelessWidget {
                   ),
                 ],
               ),
-              const Icon(Icons.favorite_border, color: Colors.grey),
+              IconButton(
+                icon: Icon(isFavorite ? Icons.favorite:Icons.favorite_border,
+                 color:isFavorite? Colors.red:Colors.grey),
+                onPressed: onFavoriteTap, 
+              ),
             ],
           ),
         ),

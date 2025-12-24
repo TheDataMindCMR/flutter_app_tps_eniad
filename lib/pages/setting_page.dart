@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smartshop/pages/history_page.dart';
+import 'package:smartshop/pages/prefs_page.dart';
 
 class SettingPage  extends StatefulWidget{
   const SettingPage ({super.key});
@@ -55,6 +56,19 @@ class _SettingPageState extends State<SettingPage>{
             },
           ),
           const Divider(),
+          ListTile(
+            leading: const Icon(Icons.person),
+            title: const Text("Préférences"),
+            trailing: const Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const PrefsPage()),
+              );
+            },
+          ),
+          
+          const Divider(),
           //Autres options visuels
           ListTile(
             leading: const Icon(Icons.info),
@@ -66,10 +80,22 @@ class _SettingPageState extends State<SettingPage>{
             leading: const Icon(Icons.logout),
             title: const Text("Déconnexion"),
             onTap: () {
-              // juste visuel, aucune action réelle
+              
             },
           ),
 
+          SizedBox(height: 30,),
+          /*ElevatedButton(
+            onPressed: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const PrefsPage(),
+                ),
+              );
+            },
+           child: Text("Aller aux Préférences")),
+           */
         ],
       )),
     );

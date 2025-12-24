@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:smartshop/pages/add_product_api_page.dart';
+import 'package:smartshop/pages/api_products_page.dart';
 import 'package:smartshop/pages/profil_page.dart';
 import 'package:smartshop/pages/cart_page.dart';
 import 'package:smartshop/pages/setting_page.dart';
+import 'package:smartshop/pages/adit_product_api_page.dart';
 
 class AppDrawer extends StatelessWidget{
   const AppDrawer({super.key});
@@ -40,6 +43,36 @@ class AppDrawer extends StatelessWidget{
               MaterialPageRoute(builder: (_)=>const SettingPage()),
             ),
           ),
+          ListTile(
+            leading: Icon(Icons.cloud_download),
+            title: Text("API GET(récupérer des données)"),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>const ApiProductsPage() ,
+              )
+            ),
+          ),
+          ListTile(
+            leading: Icon(Icons.cloud_upload),
+            title: Text("API POST(envoyer des données)"),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>const AddProductApiPage() ,
+              )
+            ),
+          ),
+          ListTile(
+            leading: Icon(Icons.edit),
+            title: Text("API PUT(Modification)"),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>const EditProductApiPage() ,
+              )
+            ),
+          )
         ],
       ),
     );
